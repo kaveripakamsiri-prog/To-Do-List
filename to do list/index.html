@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-Do List</title>
+
+<!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:450px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.input-box{
+    display:flex;
+    gap:10px;
+}
+
+#txt{
+    flex:1;
+    padding:10px;
+    font-size:16px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+#btn{
+    background:green;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+#btn:hover{
+    background:darkgreen;
+}
+
+.filters{
+    text-align:center;
+    margin-top:15px;
+}
+
+.filters button{
+    padding:8px 15px;
+    margin:5px;
+    border:none;
+    border-radius:5px;
+    background:#ddd;
+    cursor:pointer;
+}
+
+.filters button:hover{
+    background:#bbb;
+}
+
+ul{
+    list-style:none;
+    margin-top:20px;
+}
+
+li{
+    display:flex;
+    align-items:center;
+    background:#f2f2f2;
+    margin-bottom:10px;
+    padding:10px;
+    border-radius:5px;
+}
+
+.task{
+    flex:1;
+    margin-left:10px;
+    font-size:17px;
+}
+
+.completed{
+    text-decoration:line-through;
+    color:gray;
+}
+
+.delete{
+    background:none;
+    border:none;
+    color:red;
+    font-size:20px;
+    cursor:pointer;
+    margin-left:10px;
+}
+
+.delete:hover{
+    color:darkred;
+    transform:scale(1.2);
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>To-Do List</h1>
+
+<div class="input-box">
+    <input type="text" id="txt" placeholder="Add a new task...">
+    <button id="btn">Add Task</button>
+</div>
+
+<div class="filters">
+    <button id="btn1">All</button>
+    <button id="btn2">Pending</button>
+    <button id="btn3">Completed</button>
+</div>
+
+<ul id="taskList"></ul>
+
+</div>
+
+<script>
+
+const input = document.getElementById("txt");
+const addBtn = document.getElementById("btn");
+const taskList = document.getElementById("taskList");
+
+// Add Task
+addBtn.addEventListener("click", function(){
+
+    let task = input.value.trim();
+
+    if(task === ""){
+        alert("Please enter a task!");
+        return;
+    }
+
+    let li = document.createElement("li");
+
+    let checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+
+    let span = document.createElement("span");
+    span.className = "task";
+    span.innerText = task;
+
+    let del = document.createElement("button");
+    del.className = "delete";
+    del.innerHTML = '<i class="fa-solid fa-trash"></i>';
+
+    checkbox.addEventListener("change", function(){
+
+        if(this.checked){
+            span.classList.add("completed");
+        }else{
+            span.classList.remove("completed");
+        }
+
+    });
+
+    del.addEventListener("click", function(){
+        li.remove();
+    });
+
+    li.appendChild(checkbox);
+    li.appendChild(span);
+    li.appendChild(del);
+
+    taskList.appendChild(li);
+
+    input.value = "";
+
+});
+
+// All Tasks
+document.getElementById("btn1").addEventListener("click", function(){
+
+    document.querySelectorAll("#taskList li").forEach(function(task){
+        task.style.display = "flex";
+    });
+
+});
+
+// Pending Tasks
+document.getElementById("btn2").addEventListener("click", function(){
+
+    document.querySelectorAll("#taskList li").forEach(function(task){
+
+        let check = task.querySelector("input");
+
+        if(check.checked){
+            task.style.display = "none";
+        }else{
+            task.style.display = "flex";
+        }
+
+    });
+
+});
+
+// Completed Tasks
+document.getElementById("btn3").addEventListener("click", function(){
+
+    document.querySelectorAll("#taskList li").forEach(function(task){
+
+        let check = task.querySelector("input");
+
+        if(check.checked){
+            task.style.display = "flex";
+        }else{
+            task.style.display = "none";
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
